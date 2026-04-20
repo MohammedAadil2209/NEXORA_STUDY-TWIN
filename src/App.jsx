@@ -35,8 +35,19 @@ const Hero = ({ onLogin }) => (
           <button className="btn btn-secondary">See How It Works</button>
         </div>
       </div>
-      <div className="hero-visual">
-        <img src="/hero_dashboard.png" alt="Nexora Dashboard UI Mockup" />
+      <div className="hero-visual" style={{display:'flex', justifyContent:'center', alignItems:'center'}}>
+        <div style={{width:'80%', background:'linear-gradient(135deg, var(--surface) 0%, rgba(var(--accent-rgb), 0.2) 100%)', borderRadius:'24px', border:'1px solid var(--accent)', boxShadow:'0 20px 40px rgba(0,0,0,0.3)', padding:'24px', display:'flex', flexDirection:'column', gap:'12px'}}>
+           <div style={{display:'flex', gap:'8px', marginBottom:'16px'}}>
+              <div style={{width:'12px', height:'12px', borderRadius:'50%', background:'#FF5F56'}}></div>
+              <div style={{width:'12px', height:'12px', borderRadius:'50%', background:'#FFBD2E'}}></div>
+              <div style={{width:'12px', height:'12px', borderRadius:'50%', background:'#27C93F'}}></div>
+           </div>
+           <div style={{width:'100%', height:'120px', background:'var(--bg)', borderRadius:'12px'}}></div>
+           <div style={{display:'flex', gap:'12px'}}>
+              <div style={{flex:1, height:'80px', background:'var(--bg)', borderRadius:'12px'}}></div>
+              <div style={{flex:1, height:'80px', background:'var(--bg)', borderRadius:'12px'}}></div>
+           </div>
+        </div>
       </div>
     </div>
   </section>
@@ -210,8 +221,13 @@ const AppPreview = () => (
       <p>Seamlessly transition from your immersive desk setup to studying on the go.</p>
     </div>
     <div className="grid">
-      <div className="app-mockup-wrapper">
-        <img src="/mobile_app.png" alt="Nexora Mobile App UI" />
+      <div className="app-mockup-wrapper" style={{display:'flex', justifyContent:'center'}}>
+        <div style={{width:'200px', height:'400px', background:'var(--surface)', border:'8px solid var(--text-main)', borderRadius:'32px', padding:'16px', display:'flex', flexDirection:'column', gap:'12px', boxShadow:'0 20px 40px rgba(0,0,0,0.4)', position:'relative', overflow:'hidden'}}>
+           <div style={{position:'absolute', top:0, left:'50%', transform:'translateX(-50%)', width:'60px', height:'20px', background:'var(--text-main)', borderBottomLeftRadius:'12px', borderBottomRightRadius:'12px'}}></div>
+           <div style={{width:'100%', height:'80px', background:'var(--bg)', borderRadius:'12px', marginTop:'24px'}}></div>
+           <div style={{width:'100%', height:'60px', background:'rgba(var(--accent-rgb), 0.3)', borderRadius:'12px'}}></div>
+           <div style={{width:'100%', height:'60px', background:'rgba(var(--accent-rgb), 0.3)', borderRadius:'12px'}}></div>
+        </div>
       </div>
       <div style={{ paddingLeft: '40px' }}>
         <h3 style={{ fontSize: '32px', marginBottom: '24px' }}>The Power of AI in Your Pocket</h3>

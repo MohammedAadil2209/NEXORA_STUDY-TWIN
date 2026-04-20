@@ -443,6 +443,11 @@ export default function Dashboard({ user, token, logout }) {
                 <button className="btn btn-secondary" style={{borderColor:'red', color:'red'}} onClick={(e) => { e.preventDefault(); endStudy(); }}><Square size={18}/> End Session</button>
               )}
             </div>
+            <div style={{marginTop: '20px', textAlign: 'center'}}>
+               <button className="btn btn-secondary" onClick={() => setShowGame(true)} style={{padding: '8px 16px', fontSize: '14px', width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px'}}>
+                 <Gamepad2 size={18} /> Open Refresher Hub (Breaks)
+               </button>
+            </div>
           </div>
           
           <div className="dash-card ar-card dashboard-hover-3d">

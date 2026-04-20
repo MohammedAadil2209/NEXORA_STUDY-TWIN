@@ -375,7 +375,7 @@ export default function Dashboard({ user, token, logout }) {
       </nav>
 
       {showGame && (
-        <div style={{position:'fixed', top:0, left:0, right:0, bottom:0, background:'rgba(0,0,0,0.8)', zIndex: 100, display:'flex', justifyContent:'center', alignItems:'center', backdropFilter: 'blur(5px)'}}>
+        <div style={{position:'fixed', top:0, left:0, right:0, bottom:0, background:'rgba(0,0,0,0.8)', zIndex: 99999, display:'flex', justifyContent:'center', alignItems:'center', backdropFilter: 'blur(5px)'}}>
           <RefresherHubTabs onClose={() => setShowGame(false)} />
         </div>
       )}
@@ -433,17 +433,17 @@ export default function Dashboard({ user, token, logout }) {
               </div>
             )}
             
-            <div className="timer-display">
+            <div className="timer-display" style={{position: 'relative', zIndex: 20}}>
               {formatTime(studyTime)}
             </div>
-            <div className="flex gap-4 justify-center" style={{marginTop:'20px'}}>
+            <div className="flex gap-4 justify-center" style={{marginTop:'20px', position: 'relative', zIndex: 20}}>
               {!isStudying ? (
-                <button className="btn btn-primary" onClick={(e) => { e.preventDefault(); alert('Session Started!'); startStudy(); }}><Play size={18}/> Start Focus</button>
+                <button className="btn btn-primary" onClick={() => { alert('Session Started!'); startStudy(); }}><Play size={18}/> Start Focus</button>
               ) : (
-                <button className="btn btn-secondary" style={{borderColor:'red', color:'red'}} onClick={(e) => { e.preventDefault(); endStudy(); }}><Square size={18}/> End Session</button>
+                <button className="btn btn-secondary" style={{borderColor:'red', color:'red'}} onClick={() => { endStudy(); alert('Session Ended! Time successfully recorded.'); }}><Square size={18}/> End Session</button>
               )}
             </div>
-            <div style={{marginTop: '20px', textAlign: 'center'}}>
+            <div style={{marginTop: '20px', textAlign: 'center', position: 'relative', zIndex: 20}}>
                <button className="btn btn-secondary" onClick={() => setShowGame(true)} style={{padding: '8px 16px', fontSize: '14px', width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px'}}>
                  <Gamepad2 size={18} /> Open Refresher Hub (Breaks)
                </button>

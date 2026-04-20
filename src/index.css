@@ -298,3 +298,14 @@ button {
 .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 64px; margin-bottom: 64px; }
 .footer-logo { color: var(--text-main); font-size: 28px; font-weight: 800; }
 .footer-bottom { border-top: 1px solid var(--border); padding-top: 32px; display: flex; justify-content: space-between; font-size: 14px; color: var(--text-muted); }
+
+/* Added Animations for mockups */
+@keyframes slideRight {
+  0% { transform: scaleX(0); transform-origin: left; }
+  100% { transform: scaleX(1); transform-origin: left; }
+}
+
+@keyframes pulse-glow-bg {
+  0%, 100% { opacity: 0.3; transform: translate(-50%, -50%) scale(1); filter: blur(40px); }
+  50% { opacity: 0.6; transform: translate(-50%, -50%) scale(1.1); filter: blur(50px); }
+}

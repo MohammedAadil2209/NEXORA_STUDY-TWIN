@@ -35,17 +35,45 @@ const Hero = ({ onLogin }) => (
           <button className="btn btn-secondary">See How It Works</button>
         </div>
       </div>
-      <div className="hero-visual" style={{display:'flex', justifyContent:'center', alignItems:'center'}}>
-        <div style={{width:'80%', background:'linear-gradient(135deg, var(--surface) 0%, rgba(var(--accent-rgb), 0.2) 100%)', borderRadius:'24px', border:'1px solid var(--accent)', boxShadow:'0 20px 40px rgba(0,0,0,0.3)', padding:'24px', display:'flex', flexDirection:'column', gap:'12px'}}>
-           <div style={{display:'flex', gap:'8px', marginBottom:'16px'}}>
-              <div style={{width:'12px', height:'12px', borderRadius:'50%', background:'#FF5F56'}}></div>
-              <div style={{width:'12px', height:'12px', borderRadius:'50%', background:'#FFBD2E'}}></div>
-              <div style={{width:'12px', height:'12px', borderRadius:'50%', background:'#27C93F'}}></div>
+      <div className="hero-visual" style={{display:'flex', justifyContent:'center', alignItems:'center', position:'relative'}}>
+        {/* Glow Behind */}
+        <div style={{position:'absolute', top:'50%', left:'50%', transform:'translate(-50%, -50%)', width:'100%', height:'100%', background:'radial-gradient(circle, rgba(var(--accent-rgb),0.3) 0%, transparent 60%)', zIndex: 0, filter:'blur(40px)', animation:'pulse-glow-bg 5s infinite'}}></div>
+        
+        {/* Main Mockup */}
+        <div style={{width:'95%', background:'var(--surface)', borderRadius:'24px', border:'1px solid rgba(var(--accent-rgb),0.3)', boxShadow:'0 25px 50px rgba(0,0,0,0.5)', padding:'24px', display:'flex', flexDirection:'column', gap:'16px', position:'relative', zIndex:1, overflow:'hidden', backdropFilter:'blur(20px)'}}>
+           {/* Top Bar */}
+           <div style={{display:'flex', justifyContent:'space-between', alignItems:'center', borderBottom:'1px solid var(--border)', paddingBottom:'16px'}}>
+              <div style={{display:'flex', gap:'8px'}}>
+                  <div style={{width:'12px', height:'12px', borderRadius:'50%', background:'#FF5F56'}}></div>
+                  <div style={{width:'12px', height:'12px', borderRadius:'50%', background:'#FFBD2E'}}></div>
+                  <div style={{width:'12px', height:'12px', borderRadius:'50%', background:'#27C93F'}}></div>
+              </div>
+              <div style={{fontWeight:'700', fontSize:'14px', letterSpacing:'1px', display:'flex', alignItems:'center', gap:'8px', color: 'var(--text-main)'}}><Brain size={16} color="var(--accent)"/> NEXORA UI</div>
            </div>
-           <div style={{width:'100%', height:'120px', background:'var(--bg)', borderRadius:'12px'}}></div>
-           <div style={{display:'flex', gap:'12px'}}>
-              <div style={{flex:1, height:'80px', background:'var(--bg)', borderRadius:'12px'}}></div>
-              <div style={{flex:1, height:'80px', background:'var(--bg)', borderRadius:'12px'}}></div>
+
+           {/* Metrics Grid */}
+           <div style={{display:'grid', gridTemplateColumns:'1fr 1fr', gap:'16px'}}>
+              <div style={{background:'var(--bg)', borderRadius:'16px', padding:'20px', border:'1px solid var(--border)', transition:'0.3s'}}>
+                 <div style={{display:'flex', alignItems:'center', gap:'10px', color:'var(--text-muted)', marginBottom:'12px', fontSize:'14px'}}><TrendingUp size={16}/> Focus Score</div>
+                 <div style={{fontSize:'36px', fontWeight:'800', color:'var(--accent)'}}>94%</div>
+                 <div style={{height:'4px', width:'100%', background:'rgba(var(--accent-rgb), 0.2)', borderRadius:'2px', marginTop:'12px', overflow:'hidden'}}>
+                     <div style={{height:'100%', width:'94%', background:'var(--accent)', animation: 'slideRight 2s ease forwards'}}></div>
+                 </div>
+              </div>
+              <div style={{background:'var(--bg)', borderRadius:'16px', padding:'20px', border:'1px solid var(--border)'}}>
+                 <div style={{display:'flex', alignItems:'center', gap:'10px', color:'var(--text-muted)', marginBottom:'12px', fontSize:'14px'}}><Clock size={16}/> Deep Work</div>
+                 <div style={{fontSize:'36px', fontWeight:'800', color:'var(--text-main)'}}>02:45</div>
+                 <p style={{fontSize:'12px', color:'var(--secondary)', marginTop:'8px', fontWeight:'600'}}>+45 mins today ✨</p>
+              </div>
+           </div>
+
+           {/* AI Insight row */}
+           <div style={{background:'linear-gradient(90deg, rgba(var(--accent-rgb),0.15) 0%, transparent 100%)', borderLeft:'4px solid var(--accent)', padding:'16px', borderRadius:'0 16px 16px 0', display:'flex', alignItems:'flex-start', gap:'12px', marginTop:'8px'}}>
+              <Zap size={20} color="var(--accent)" style={{marginTop:'4px', flexShrink: 0}}/>
+              <div>
+                 <h4 style={{margin:0, fontSize:'14px', fontWeight:'700', color:'var(--text-main)'}}>AI Strategy Re-routed</h4>
+                 <p style={{margin:0, fontSize:'13px', color:'var(--text-muted)', marginTop:'6px', lineHeight:'1.5'}}>Early fatigue signature detected. Auto-rescheduling advanced Physics strictly to 10 AM tomorrow to guard retention bandwidth.</p>
+              </div>
            </div>
         </div>
       </div>
@@ -221,12 +249,42 @@ const AppPreview = () => (
       <p>Seamlessly transition from your immersive desk setup to studying on the go.</p>
     </div>
     <div className="grid">
-      <div className="app-mockup-wrapper" style={{display:'flex', justifyContent:'center'}}>
-        <div style={{width:'200px', height:'400px', background:'var(--surface)', border:'8px solid var(--text-main)', borderRadius:'32px', padding:'16px', display:'flex', flexDirection:'column', gap:'12px', boxShadow:'0 20px 40px rgba(0,0,0,0.4)', position:'relative', overflow:'hidden'}}>
-           <div style={{position:'absolute', top:0, left:'50%', transform:'translateX(-50%)', width:'60px', height:'20px', background:'var(--text-main)', borderBottomLeftRadius:'12px', borderBottomRightRadius:'12px'}}></div>
-           <div style={{width:'100%', height:'80px', background:'var(--bg)', borderRadius:'12px', marginTop:'24px'}}></div>
-           <div style={{width:'100%', height:'60px', background:'rgba(var(--accent-rgb), 0.3)', borderRadius:'12px'}}></div>
-           <div style={{width:'100%', height:'60px', background:'rgba(var(--accent-rgb), 0.3)', borderRadius:'12px'}}></div>
+      <div className="app-mockup-wrapper" style={{display:'flex', justifyContent:'center', position:'relative'}}>
+        {/* Outer Phone Glow */}
+        <div style={{position:'absolute', top:'40%', left:'50%', transform:'translate(-50%, -50%)', width:'150px', height:'150px', background:'var(--accent)', borderRadius:'50%', zIndex: 0, filter:'blur(70px)', opacity: 0.6}}></div>
+        
+        {/* Phone Case */}
+        <div style={{width:'260px', height:'520px', background:'var(--bg)', border:'10px solid var(--text-main)', borderRadius:'40px', padding:'20px 16px', display:'flex', flexDirection:'column', gap:'16px', boxShadow:'0 25px 60px rgba(0,0,0,0.5)', position:'relative', zIndex:1, overflow:'hidden'}}>
+           {/* Notch */}
+           <div style={{position:'absolute', top:0, left:'50%', transform:'translateX(-50%)', width:'80px', height:'24px', background:'var(--text-main)', borderBottomLeftRadius:'16px', borderBottomRightRadius:'16px', zIndex:10}}></div>
+           
+           {/* Header */}
+           <div style={{marginTop:'30px', display:'flex', alignItems:'center', justifyContent:'space-between', padding:'0 4px'}}>
+               <span style={{fontWeight:'800', fontSize:'18px', color:'var(--text-main)'}}>Hey, Alex!</span>
+               <div style={{width:'34px', height:'34px', borderRadius:'50%', background:'var(--accent)', display:'flex', alignItems:'center', justifyContent:'center', boxShadow:'0 0 10px rgba(var(--accent-rgb), 0.5)'}}><Brain size={16} color="white"/></div>
+           </div>
+
+           {/* Mobile Timer Widget */}
+           <div style={{width:'100%', background:'linear-gradient(135deg, var(--accent) 0%, rgba(var(--accent-rgb),0.6) 100%)', borderRadius:'20px', padding:'24px', color:'white', boxShadow:'0 15px 30px rgba(var(--accent-rgb),0.3)', position:'relative', overflow:'hidden'}}>
+               <div style={{position:'absolute', top:'-20px', right:'-20px', width:'100px', height:'100px', background:'rgba(255,255,255,0.1)', borderRadius:'50%'}}></div>
+               <div style={{fontSize:'13px', opacity:0.9, marginBottom:'6px', fontWeight:'500', textTransform:'uppercase', letterSpacing:'1px'}}>Current Session</div>
+               <div style={{fontSize:'34px', fontWeight:'800', marginBottom:'16px'}}>01:25:30</div>
+               <button style={{background:'rgba(255,255,255,0.2)', border:'1px solid rgba(255,255,255,0.3)', padding:'8px 16px', borderRadius:'99px', color:'white', fontSize:'13px', fontWeight:'600', backdropFilter:'blur(10px)', display:'flex', alignItems:'center', gap:'8px', cursor:'pointer'}}><Mic size={14}/> Tracking...</button>
+           </div>
+
+           {/* Task List */}
+           <div style={{display:'flex', flexDirection:'column', gap:'12px', marginTop:'8px'}}>
+              <div style={{display:'flex', justifyContent:'space-between', alignItems:'center'}}>
+                 <h4 style={{fontSize:'15px', color:'var(--text-main)', margin:0}}>Smart List</h4>
+                 <div style={{fontSize:'12px', color:'var(--accent)', fontWeight:'700'}}>See All</div>
+              </div>
+              <div style={{background:'var(--surface)', padding:'14px', borderRadius:'14px', borderLeft:'4px solid var(--accent)', display:'flex', alignItems:'center', gap:'12px', boxShadow:'var(--shadow-sm)'}}>
+                 <CheckCircle size={18} color="var(--accent)"/> <span style={{fontSize:'14px', fontWeight:'600', color:'var(--text-muted)', textDecoration:'line-through'}}>Read Chapter 4</span>
+              </div>
+              <div style={{background:'var(--surface)', padding:'14px', borderRadius:'14px', borderLeft:'4px solid var(--border)', display:'flex', alignItems:'center', gap:'12px', boxShadow:'var(--shadow-sm)'}}>
+                 <div style={{width:'18px', height:'18px', borderRadius:'50%', border:'2px solid var(--text-muted)'}}></div> <span style={{fontSize:'14px', fontWeight:'500', color:'var(--text-main)'}}>AR Scan Geometry</span>
+              </div>
+           </div>
         </div>
       </div>
       <div style={{ paddingLeft: '40px' }}>

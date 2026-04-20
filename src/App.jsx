@@ -310,7 +310,7 @@ const CTA = ({ onLogin }) => (
     <div className="container">
       <h2>Start Studying Smarter Today.</h2>
       <p>Let AI optimize your learning, protect your focus, and maximize your results.</p>
-      <button className="btn" onClick={onLogin} style={{ backgroundColor: 'white', color: 'var(--primary)', padding: '16px 40px', fontSize: '18px' }}>
+      <button className="btn" onClick={onLogin} style={{ backgroundColor: 'black', color: 'var(--primary)', padding: '16px 40px', fontSize: '18px' }}>
         Join NEXORA Now
       </button>
     </div>
